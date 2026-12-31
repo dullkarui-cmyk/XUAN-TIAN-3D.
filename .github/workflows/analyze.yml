@@ -1,3 +1,4 @@
+
 name: Blender Model Analysis
 
 on:
@@ -8,3 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Run model analysis
+        run: |
+          blender -b --python scripts/01_analyze_model.py
+
+      - name: Upload analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: xuan-tian-analysis
+          path: reports/model_analysis.txt
